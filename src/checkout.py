@@ -9,6 +9,7 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
     Calcula o valor final da compra considerando regras de desconto e frete:
     - Cupom 'VERAO10': 10% de desconto no subtotal.
     - Cupom 'FESTA20': 20% de desconto no subtotal.
+    - Cupom 'BLACK30': 30% de desconto no subtotal.
     - Cupom 'INVERNO20': expirado, lança ValueError.
     - Demais cupons: inválidos, lançam ValueError.
     - Frete grátis: subtotal (após desconto) >= R$ 200,00 ou cliente VIP.
@@ -25,6 +26,8 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
             desconto = 0.10
         elif cupom_limpo == "FESTA20":
             desconto = 0.20
+        elif cupom_limpo == "BLACK30":
+            desconto = 0.30
         elif cupom_limpo == "INVERNO20":
             raise ValueError("O cupom informado esta expirado.")
         else:
@@ -38,4 +41,4 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
     else:
         frete = 20.0
 
-    return round(valor_com_desconto + frete, 2) 
+    return round(valor_com_desconto + frete, 2)
